@@ -1,0 +1,6 @@
+project,best,single_worst,multi_worst,regret_single,regret_multi,range_single,range_multi6
+features-service,80.96,72.671,72.671,8.289,8.289,8.289,8.289
+ncs,96.486,95.477,95.474,1.009,1.011,1.009,0.607
+restcountries,82.87,82.666,81.992,0.204,0.878,0.122,0.878
+scs,95.478,94.5,94.538,0.978,0.94,0.677,0.94
+spring-actuator-demo,100.0,84.95,95.7,15.05,4.3,15.05,4.3

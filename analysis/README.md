@@ -64,3 +64,29 @@ fig08 cost vs coverage, fig10 efficiency by model.
 
 The earlier `analysis.R` was dropped: it applied listwise deletion (removing the zero-cost
 stages) and mean-of-ratios efficiencies. The Python scripts are the single source of truth.
+
+## Revision R1 (minor revision) — `05_revision_analysis.py`
+Additional analyses requested by Reviewer 1 (statistical independence, single-system dependence,
+stall threshold, robustness). Requires `statsmodels` (>= 0.14) in addition to the packages above;
+reads the same data through `common.py` and runs in about one minute:
+
+    python scripts/05_revision_analysis.py
+
+Outputs:
+- `tables/rev_rq4_system_level.csv` — RQ4 matched differences per system and per
+  system × first-model cell; exact sign-flip tests over the 15 cells (p = 0.14) and over the
+  five systems (p = 0.31); linear mixed model with a random intercept per system
+  (+1.41 pp, 95% CI [-0.45, 3.28], p = 0.14). System-level exact tests for RQ1 (p = 0.0625).
+- `tables/rev_loso.csv` — leave-one-system-out repetition of the RQ1, RQ2, and RQ4 tests
+  (manuscript Table `tab:loso`, file `tbl13_loso.tex`).
+- `tables/rev_stall_thresholds.csv` — recovery rates for stall/recovery thresholds from
+  0.25 to 3 pp; distribution of first-stage gains of stalled and non-stalled executions.
+- `tables/rev_stall_strata.csv` — stall recovery per system × first-model stratum,
+  Cochran–Mantel–Haenszel test (OR 4.43, p = 0.009) and stratum-level sign-flip test.
+- `tables/rev_robustness_per_system.csv` — sensitivity to the choice of model(s): range of
+  mean final coverage of the three single-model configurations vs. the eight noise-matched
+  multi-model sets, block and system bootstrap CIs, worst-choice regret per system.
+- `results/numbers_revision.json` — every number quoted in the revised text.
+
+`results_orig/` and `tables_orig/` keep the outputs of the previous submission for comparison;
+`01`–`04` are unchanged.
